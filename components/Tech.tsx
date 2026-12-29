@@ -27,7 +27,7 @@ function pathOffsetY(screenX: number, width: number, height: number) {
   return u * u * bottomY + 2 * u * t * midY + t * t * topY;
 }
 
-function TechBallStatic({ name, icon }: { name: string; icon: string }) {
+function TechBallStatic({ name, icon, label }: (typeof technologies)[number]) {
   return (
     <div className="relative flex flex-col items-center shrink-0 w-[100px]">
       <div
@@ -37,15 +37,24 @@ function TechBallStatic({ name, icon }: { name: string; icon: string }) {
           shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]"
       >
         <div className="pointer-events-none absolute inset-[12%] rounded-full bg-gradient-to-br from-white/15 to-transparent" />
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={icon}
-          alt={name}
-          width={40}
-          height={40}
-          className="relative z-[1] w-10 h-10 object-contain drop-shadow-md"
-          draggable={false}
-        />
+        {icon ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={icon}
+            alt={name}
+            width={40}
+            height={40}
+            className="relative z-[1] w-10 h-10 object-contain drop-shadow-md"
+            draggable={false}
+          />
+        ) : (
+          <span
+            aria-hidden
+            className="relative z-[1] text-[15px] font-bold text-white"
+          >
+            {label}
+          </span>
+        )}
       </div>
       <p className="text-secondary text-[11px] text-center mt-2 whitespace-nowrap">
         {name}
@@ -57,11 +66,10 @@ function TechBallStatic({ name, icon }: { name: string; icon: string }) {
 function TechBall({
   name,
   icon,
+  label,
   trackX,
   pathHeight,
-}: {
-  name: string;
-  icon: string;
+}: (typeof technologies)[number] & {
   trackX: MotionValue<number>;
   pathHeight: number;
 }) {
@@ -133,15 +141,24 @@ function TechBall({
           shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]"
       >
         <div className="pointer-events-none absolute inset-[12%] rounded-full bg-gradient-to-br from-white/15 to-transparent" />
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={icon}
-          alt={name}
-          width={56}
-          height={56}
-          className="relative z-[1] w-14 h-14 object-contain drop-shadow-md"
-          draggable={false}
-        />
+        {icon ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={icon}
+            alt={name}
+            width={56}
+            height={56}
+            className="relative z-[1] w-14 h-14 object-contain drop-shadow-md"
+            draggable={false}
+          />
+        ) : (
+          <span
+            aria-hidden
+            className="relative z-[1] text-[20px] font-bold text-white"
+          >
+            {label}
+          </span>
+        )}
       </motion.div>
       <p className="text-secondary text-[14px] text-center mt-3 whitespace-nowrap">
         {name}
@@ -255,8 +272,7 @@ function MobileTechScroll() {
           {loopItems.map((technology, i) => (
             <TechBallStatic
               key={`${technology.name}-${i}`}
-              name={technology.name}
-              icon={technology.icon}
+              {...technology}
             />
           ))}
         </motion.div>
@@ -334,8 +350,7 @@ function DesktopTechScroll() {
               {technologies.map((technology) => (
                 <TechBall
                   key={technology.name}
-                  name={technology.name}
-                  icon={technology.icon}
+                  {...technology}
                   trackX={x}
                   pathHeight={pathHeight}
                 />

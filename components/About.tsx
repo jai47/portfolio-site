@@ -27,20 +27,20 @@ export default function About() {
 
       <motion.p
         variants={fadeIn("", "", 0.1, 1)}
-        className="mt-4 text-secondary text-[17px] max-w-3xl leading-[30px]"
+        className="mt-4 text-secondary text-[15px] leading-[26px] sm:text-[17px] sm:leading-[30px] max-w-3xl"
       >
         {siteConfig.about}
       </motion.p>
 
       <motion.div
         variants={fadeIn("", "", 0.2, 1)}
-        className="mt-8 flex flex-wrap gap-4"
+        className="mt-8 flex flex-wrap gap-2.5 sm:gap-4"
       >
         <a
           href={siteConfig.github}
           target="_blank"
           rel="noreferrer"
-          className="bg-tertiary py-3 px-5 rounded-xl outline-none w-fit text-white font-bold shadow-md shadow-primary hover:bg-[#915EFF] transition"
+          className="bg-tertiary py-3 px-3.5 sm:px-5 text-[14px] sm:text-base rounded-xl outline-none w-fit text-white font-bold shadow-md shadow-primary hover:bg-[#915EFF] transition"
         >
           GitHub
         </a>
@@ -48,13 +48,13 @@ export default function About() {
           href={siteConfig.linkedin}
           target="_blank"
           rel="noreferrer"
-          className="bg-tertiary py-3 px-5 rounded-xl outline-none w-fit text-white font-bold shadow-md shadow-primary hover:bg-[#915EFF] transition"
+          className="bg-tertiary py-3 px-3.5 sm:px-5 text-[14px] sm:text-base rounded-xl outline-none w-fit text-white font-bold shadow-md shadow-primary hover:bg-[#915EFF] transition"
         >
           LinkedIn
         </a>
         <a
           href={`mailto:${siteConfig.email}`}
-          className="bg-tertiary py-3 px-5 rounded-xl outline-none w-fit text-white font-bold shadow-md shadow-primary hover:bg-[#915EFF] transition"
+          className="bg-tertiary py-3 px-3.5 sm:px-5 text-[14px] sm:text-base rounded-xl outline-none w-fit text-white font-bold shadow-md shadow-primary hover:bg-[#915EFF] transition"
         >
           Email
         </a>

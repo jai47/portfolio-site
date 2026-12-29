@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { styles, education } from "@/constants";
+import { styles, certifications, education } from "@/constants";
 
 export default function Education() {
   return (
@@ -50,6 +50,25 @@ export default function Education() {
           </motion.article>
         ))}
       </div>
+
+      <h3 className="mt-10 text-white text-[20px] sm:text-[26px] font-bold">
+        Certifications
+      </h3>
+      <ul className="mt-4 flex flex-col gap-3">
+        {certifications.map((cert) => (
+          <li
+            key={cert.name}
+            className="flex items-center justify-between gap-4 border border-white/10 bg-black-100/80 px-6 py-4 sm:px-8"
+          >
+            <span className="text-white text-[15px] sm:text-[17px] font-semibold">
+              {cert.name}
+            </span>
+            <span className="text-secondary text-[13px] sm:text-[15px] shrink-0">
+              {cert.issuer}
+            </span>
+          </li>
+        ))}
+      </ul>
     </>
   );
 }

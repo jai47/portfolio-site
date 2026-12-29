@@ -20,7 +20,7 @@ const EarthCanvas = dynamic(() => import("@/components/canvas/Earth"), {
   ),
 });
 
-const ROLES = ["Frontend", "Backend", "Fullstack"];
+const ROLES = ["AI Engineer", "Fullstack", "Frontend", "Backend"];
 
 function Typewriter() {
   const [roleIndex, setRoleIndex] = useState(0);
@@ -141,7 +141,7 @@ export default function Hero() {
         className={
           isMobile
             ? "pointer-events-none absolute z-0 top-[4.25rem] right-[-22%] w-[72vw] max-w-[300px] aspect-square"
-            : "pointer-events-auto absolute right-0 top-[40px] z-[5] h-[720px] w-[58%] xl:w-[54%] cursor-grab active:cursor-grabbing"
+            : "pointer-events-auto absolute right-0 top-[40px] z-[5] aspect-square max-h-[720px] w-[50%] lg:w-[58%] xl:w-[54%] cursor-grab active:cursor-grabbing"
         }
         aria-hidden={isMobile}
       >

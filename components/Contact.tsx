@@ -95,14 +95,14 @@ export default function Contact() {
         initial="hidden"
         whileInView="show"
         viewport={{ once: true }}
-        className="flex-[0.75] bg-black-100 p-8 rounded-2xl"
+        className="flex-[0.75] bg-black-100 p-5 sm:p-8 rounded-2xl"
       >
         <p className={styles.sectionSubText}>Get in touch</p>
         <h3 className={styles.sectionHeadText}>Contact.</h3>
 
-        <form onSubmit={handleSubmit} className="mt-12 flex flex-col gap-8">
+        <form onSubmit={handleSubmit} className="mt-8 sm:mt-12 flex flex-col gap-6 sm:gap-8">
           <label className="flex flex-col">
-            <span className="text-white font-medium mb-4">Your Name</span>
+            <span className="text-white font-medium mb-2.5 sm:mb-4">Your Name</span>
             <input
               type="text"
               name="name"
@@ -110,12 +110,12 @@ export default function Contact() {
               onChange={handleChange}
               placeholder="What's your name?"
               required
-              className="bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium"
+              className="bg-tertiary py-3.5 px-4 sm:py-4 sm:px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium"
             />
           </label>
 
           <label className="flex flex-col">
-            <span className="text-white font-medium mb-4">Your Email</span>
+            <span className="text-white font-medium mb-2.5 sm:mb-4">Your Email</span>
             <input
               type="email"
               name="email"
@@ -123,12 +123,12 @@ export default function Contact() {
               onChange={handleChange}
               placeholder="What's your email?"
               required
-              className="bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium"
+              className="bg-tertiary py-3.5 px-4 sm:py-4 sm:px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium"
             />
           </label>
 
           <label className="flex flex-col">
-            <span className="text-white font-medium mb-4">Your Message</span>
+            <span className="text-white font-medium mb-2.5 sm:mb-4">Your Message</span>
             <textarea
               rows={7}
               name="message"
@@ -136,14 +136,14 @@ export default function Contact() {
               onChange={handleChange}
               placeholder="What do you want to say?"
               required
-              className="bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium"
+              className="bg-tertiary py-3.5 px-4 sm:py-4 sm:px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium"
             />
           </label>
 
           <button
             type="submit"
             disabled={loading}
-            className="bg-[#915EFF] py-3 px-8 rounded-xl outline-none w-fit text-white font-bold shadow-md shadow-primary hover:opacity-90 transition disabled:opacity-50"
+            className="bg-[#915EFF] py-3 px-8 rounded-xl outline-none w-full sm:w-fit text-white font-bold shadow-md shadow-primary hover:opacity-90 transition disabled:opacity-50"
           >
             {loading ? "Sending..." : "Send"}
           </button>

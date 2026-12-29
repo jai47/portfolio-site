@@ -42,7 +42,7 @@ export default function Projects() {
       </motion.div>
 
       <div
-        className="mt-8 flex flex-wrap gap-2"
+        className="mt-8 -mx-6 px-6 flex gap-2 overflow-x-auto no-scrollbar sm:mx-0 sm:px-0 sm:flex-wrap sm:overflow-visible"
         role="tablist"
         aria-label="Filter projects by technology"
       >
@@ -55,7 +55,7 @@ export default function Projects() {
               role="tab"
               aria-selected={selected}
               onClick={() => setActiveTech(tech)}
-              className={`px-3.5 py-1.5 text-[13px] sm:text-[14px] font-medium transition-colors duration-200
+              className={`shrink-0 whitespace-nowrap px-3.5 py-2.5 sm:py-1.5 text-[13px] sm:text-[14px] font-medium transition-colors duration-200
                 border outline-none focus-visible:ring-2 focus-visible:ring-[#915EFF]/60
                 ${
                   selected
@@ -90,11 +90,11 @@ export default function Projects() {
                 initial="hidden"
                 animate="show"
                 exit="exit"
-                className="bg-tertiary p-5 sm:w-[360px] w-full min-h-[420px] flex flex-col
+                className="bg-tertiary p-4 sm:p-5 sm:w-[360px] w-full sm:min-h-[420px] flex flex-col
                   border border-white/5 hover:border-[#915EFF]/35 transition-colors duration-300"
               >
                 <div
-                  className={`relative w-full h-[230px] group overflow-hidden ${href ? "cursor-pointer" : ""}`}
+                  className={`relative w-full aspect-[16/10] sm:aspect-auto sm:h-[230px] group overflow-hidden ${href ? "cursor-pointer" : ""}`}
                   onClick={() => href && window.open(href, "_blank")}
                   role={href ? "link" : undefined}
                   tabIndex={href ? 0 : undefined}
@@ -122,7 +122,7 @@ export default function Projects() {
                 </div>
 
                 <div className="mt-5 flex-1 flex flex-col">
-                  <h3 className="text-white font-bold text-[22px] sm:text-[24px] leading-tight">
+                  <h3 className="text-white font-bold text-[20px] sm:text-[24px] leading-tight break-words">
                     {project.name}
                   </h3>
                   <p className="mt-2 text-secondary text-[14px] flex-1 leading-relaxed">
@@ -130,13 +130,13 @@ export default function Projects() {
                   </p>
                 </div>
 
-                <div className="mt-4 flex flex-wrap gap-2">
+                <div className="mt-3 sm:mt-4 flex flex-wrap gap-x-3 sm:gap-x-2 sm:gap-y-2">
                   {project.tags.map((tag) => (
                     <button
                       key={`${project.name}-${tag.name}`}
                       type="button"
                       onClick={() => setActiveTech(tag.name)}
-                      className={`text-[13px] ${tag.color} hover:opacity-80 transition-opacity`}
+                      className={`py-1.5 sm:py-0 text-[13px] ${tag.color} hover:opacity-80 transition-opacity`}
                     >
                       #{tag.name}
                     </button>

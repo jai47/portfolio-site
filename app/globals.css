@@ -19,6 +19,14 @@
   display: block;
 }
 
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 .black-gradient {
   background: #000000;
   background: linear-gradient(to right, #434343, #000000);

@@ -42,6 +42,9 @@ export const ASSETS = {
     hrms: "/assets/projects/screenshots/hrms.jpg",
     xcubit: "/assets/projects/screenshots/xcubit.jpg",
     vastav: "/assets/projects/screenshots/vastav.jpg",
+    bandobastt: "/assets/projects/screenshots/bandobastt.jpg",
+    rolepilot: "/assets/projects/screenshots/rolepilot.jpg",
+    spanwrap: "/assets/projects/screenshots/spanwrap.jpg",
   },
   models: {
     planet: "/models/planet/scene.gltf",

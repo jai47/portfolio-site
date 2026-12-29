@@ -8,6 +8,7 @@ import About from "@/components/About";
 import Tech from "@/components/Tech";
 import Experience from "@/components/Experience";
 import Projects from "@/components/Projects";
+import Research from "@/components/Research";
 import Education from "@/components/Education";
 import Contact from "@/components/Contact";
 import SectionWrapper from "@/components/SectionWrapper";
@@ -64,6 +65,10 @@ export default function Home() {
 
       <SectionWrapper idName="projects">
         <Projects />
+      </SectionWrapper>
+
+      <SectionWrapper idName="research">
+        <Research />
       </SectionWrapper>
 
       <SectionWrapper idName="education">

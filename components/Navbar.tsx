@@ -97,7 +97,7 @@ export default function Navbar() {
           </p>
         </Link>
 
-        <ul className="list-none hidden sm:flex flex-row gap-10">
+        <ul className="list-none hidden lg:flex flex-row gap-8 xl:gap-10">
           {navLinks.map((nav) => (
             <li
               key={nav.id}
@@ -111,7 +111,7 @@ export default function Navbar() {
           ))}
         </ul>
 
-        <div className="sm:hidden flex flex-1 justify-end items-center">
+        <div className="lg:hidden flex flex-1 justify-end items-center">
           <button
             type="button"
             aria-label={toggle ? "Close menu" : "Open menu"}
